@@ -1,0 +1,668 @@
+/* The wider reading area is local to the canvas, below the shared expert header. */
+.wb-review-active .m3-canvas:has(.wb-expert-work) {
+  --gutter: clamp(12px, 2vw, 28px);
+  --work-bg: #f8f9fb;
+  padding: 0;
+  overflow: hidden;
+  background: var(--work-bg);
+}
+.wb-review-active #pageBody:has(.wb-expert-work) {
+  min-height: 0;
+  max-width: calc(1680px + 2 * var(--gutter));
+}
+.wb-review-active #wbSubmitReviews {
+  min-width: 76px;
+  border: 1px solid var(--md-primary-hover);
+}
+.wb-review-active #wbSubmitReviews:disabled {
+  background: #e8eef7;
+  border-color: #becce1;
+  color: var(--md-muted);
+}
+.wb-expert-work {
+  /* Two circles and their gap span the 76px submit button. */
+  --number-size: 35px;
+  --number-gap: 6px;
+  --columns: 10;
+  --panel-pad: 24px;
+  --number-row: calc(var(--columns) * (var(--number-size) + var(--number-gap)) - var(--number-gap));
+  --rail-width: calc(var(--number-row) + 2 * var(--panel-pad));
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  padding-inline: var(--gutter);
+  column-gap: var(--gutter);
+  grid-template-columns: minmax(0, 1fr) var(--rail-width);
+  grid-template-rows: minmax(0, 1fr);
+}
+.wb-review-reader {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* Let the scroll area include the gutters without moving text or clipping shadows. */
+  --reader-inset: var(--gutter);
+  --reader-bar: 64px;
+  margin-inline: calc(-1 * var(--reader-inset));
+  scrollbar-width: thin;
+  overflow-anchor: none;
+}
+.wb-review-reader > .wb-business-materials :is(a, summary, button) {
+  scroll-margin-top: var(--reader-bar);
+}
+.wb-reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  --bar-top: calc((var(--reader-bar) - 34px) / 2);
+  padding: var(--bar-top) var(--reader-inset);
+  pointer-events: none;
+  background: linear-gradient(var(--work-bg) calc(var(--reader-bar) - 16px), transparent var(--reader-bar));
+}
+.wb-reader-bar > * {
+  pointer-events: auto;
+}
+.wb-reader-bar .m3-btn,
+.wb-reader-badge {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface);
+  box-shadow: 0 1px 5px #182d501a;
+}
+.wb-reader-bar .m3-btn:hover,
+.wb-reader-toggle:has(button:hover) .wb-reader-badge {
+  color: var(--md-primary);
+}
+.wb-reader-bar svg {
+  width: 19px;
+  height: 19px;
+}
+.wb-reader-toggle {
+  position: relative;
+  max-width: min(430px, 100% - 44px);
+  min-width: 0;
+  flex: 0 1 auto;
+  --info-timing: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: minmax(34px, 1fr);
+  transition: grid-template-rows var(--info-timing);
+}
+/* Only the first view reserves the height of the question metadata. */
+.wb-reader-toggle:has([aria-expanded='false']),
+.wb-reader-toggle[data-floating] {
+  grid-template-rows: minmax(34px, 0fr);
+}
+.wb-reader-content {
+  position: relative;
+  min-height: 0;
+  align-self: start;
+}
+.wb-reader-content > button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.wb-reader-content > button[aria-expanded='false'] {
+  left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.wb-reader-content > button:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+.wb-reader-info,
+.wb-reader-badge {
+  transition:
+    transform var(--info-timing),
+    opacity 160ms ease-out;
+}
+.wb-reader-info {
+  background: var(--md-surface);
+  box-shadow:
+    0 2px 10px #182d5010,
+    0 0 0 1px #182d5009;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  transform-origin: calc(100% - 17px) 17px;
+  color: var(--md-on-surface);
+  font-size: 13px;
+  line-height: 19px;
+}
+.wb-reader-info > span:nth-child(odd) {
+  text-align: right;
+  color: var(--md-muted);
+  white-space: nowrap;
+}
+.wb-reader-info > span:nth-child(even) {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.wb-reader-badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.55);
+  pointer-events: none;
+}
+.wb-reader-toggle:has([aria-expanded='false']) .wb-reader-info {
+  transform: scale(0.09);
+  opacity: 0;
+  transition-delay: 0ms, 90ms;
+}
+.wb-reader-toggle:has([aria-expanded='false']) .wb-reader-badge {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-reader-toggle,
+  .wb-reader-info,
+  .wb-reader-badge {
+    transition: none;
+  }
+}
+.wb-review-reader > .wb-business-materials {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 var(--reader-inset) 42px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+@container (max-width:500px) {
+  .wb-reader-bar {
+    gap: 6px;
+  }
+  .wb-reader-info {
+    font-size: 12px;
+    gap: 3px 8px;
+    line-height: 17px;
+    padding: 9px 11px;
+    min-width: 0;
+  }
+}
+.wb-review-reader .wb-chat-question {
+  background: #ebeff4;
+  border-radius: 16px 5px 16px 16px;
+  padding: 12px 18px;
+  margin-bottom: 24px;
+  max-width: 86%;
+  text-wrap: pretty;
+}
+.wb-review-reader .wb-chat-answer > :first-child {
+  margin-top: 0;
+}
+.wb-review-reader .wb-chat-answer {
+  min-width: 0;
+  overflow-x: auto;
+}
+.wb-expert-rail {
+  --review-complete: #19935a;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-block: 15px 16px;
+}
+.wb-expert-rail > section {
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+  border-radius: var(--md-radius-lg);
+}
+.wb-expert-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 14px;
+}
+.wb-question-summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.wb-grid-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  border: 0;
+  border-radius: 50%;
+}
+.wb-grid-toggle:focus-visible {
+  outline: 2px solid var(--md-primary);
+}
+.wb-question-info {
+  --grid-motion: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.wb-grid-toggle svg {
+  width: 18px;
+  height: 18px;
+  transform: rotate(-90deg);
+  transition: transform var(--grid-motion);
+}
+.wb-grid-toggle[aria-expanded='true'] svg {
+  transform: rotate(0deg);
+}
+.wb-grid-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--grid-motion);
+}
+.wb-grid-fold[inert] {
+  grid-template-rows: 0fr;
+}
+.wb-grid-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.wb-grid-clip::before {
+  content: '';
+  display: block;
+  margin-top: 8px;
+  border-top: 1px solid #cbdaf0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-grid-toggle svg,
+  .wb-grid-fold {
+    transition: none;
+  }
+}
+.wb-question-grid {
+  /* On small screens keep all ten columns accessible, even with a scrollbar. */
+  --cell: min(var(--number-size), calc((100cqi + 2px) / var(--columns) - 2px));
+  --visible-rows: 3;
+  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--cell));
+  justify-content: space-between;
+  row-gap: var(--number-gap);
+  align-content: start;
+  max-width: var(--number-row);
+  margin: 8px auto 0;
+  max-height: calc(var(--visible-rows) * (var(--cell) + var(--number-gap)) - var(--number-gap));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.wb-question-grid button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font-size: clamp(11px, 3.3cqi, 13px);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.wb-question-grid button[aria-current] {
+  background: #cdd2d9;
+  font-weight: 650;
+}
+.wb-question-grid button[data-state='ready'] {
+  background: var(--review-complete);
+  color: white;
+  font-weight: 600;
+}
+.wb-question-grid button[data-state='ready'][aria-current] {
+  font-weight: 750;
+  background: #146c43;
+}
+.wb-question-grid button:focus-visible {
+  outline: none;
+  filter: brightness(0.75);
+  font-weight: 750;
+}
+.wb-question-grid button:focus-visible:not([data-state='ready']) {
+  background: #cdd2d9;
+}
+.wb-question-grid button:nth-child(n + 100) {
+  font-size: 12px;
+}
+@media (max-height: 680px), (max-width: 740px) {
+  .wb-question-grid {
+    --visible-rows: 2;
+  }
+}
+@media (max-height: 510px) {
+  .wb-question-grid {
+    --visible-rows: 1;
+  }
+}
+.wb-expert-heading h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  margin: 0;
+  white-space: nowrap;
+}
+.wb-expert-heading #wbCompletedCount {
+  color: var(--md-primary);
+  font-variant-numeric: tabular-nums;
+}
+/* Continue the blue surface behind the rounded corners of the scoring panel. */
+.wb-expert-rail > .wb-question-info {
+  --submit-pad: 14px;
+  border-radius: var(--md-radius-lg) var(--md-radius-lg) 0 0;
+  padding: var(--submit-pad) var(--panel-pad) calc(var(--submit-pad) + var(--md-radius-lg));
+  margin-bottom: calc(-1 * var(--md-radius-lg));
+}
+.wb-expert-rail > .wb-business-form {
+  z-index: 1;
+}
+.wb-business-form {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.wb-review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px var(--panel-pad);
+  border-top: 1px solid var(--md-outline-variant);
+}
+.wb-review-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--md-muted);
+  position: relative;
+}
+.wb-review-ready svg {
+  display: block;
+  flex: none;
+  color: #98a1ad;
+}
+.wb-review-ready[data-state='ready'] {
+  color: var(--md-success);
+}
+.wb-review-ready[data-state='ready'] svg {
+  color: var(--review-complete);
+}
+.wb-review-ready[data-state='pending'] svg path {
+  display: none;
+}
+.wb-review-ready[data-state='pending'] svg circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.wb-review-pager,
+.wb-review-pager button {
+  color: var(--md-on-surface-variant);
+}
+.wb-review-pager button:enabled:hover {
+  background: var(--md-surface-bg);
+}
+.wb-review-pager button:disabled {
+  opacity: 0.4;
+}
+.wb-review-pager input {
+  width: max(28px, calc(var(--digits) * 1ch + 10px));
+  height: 28px;
+  padding: 0 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  text-align: center;
+  font: inherit;
+  font-weight: 500;
+  background: transparent;
+  color: inherit;
+}
+.wb-review-pager input:hover {
+  border-color: var(--md-outline-variant);
+}
+.wb-review-pager input:focus {
+  outline: 2px solid var(--md-muted);
+  outline-offset: -1px;
+}
+.wb-review-pager span {
+  padding-left: 1px;
+}
+.wb-business-scroll {
+  min-height: 0;
+  padding: var(--panel-pad);
+  scroll-padding-block: 12px;
+  scrollbar-width: thin;
+}
+.wb-business-inputs > .wb-criteria-group:first-child {
+  border-top: 0;
+}
+.wb-business-inputs > .wb-criteria-group:first-child > summary {
+  padding-top: 0;
+}
+.wb-business-inputs > .wb-rating-field:last-child {
+  padding-bottom: 0;
+}
+.wb-business-inputs > .wb-rating-field:last-child .wb-score-options {
+  margin-bottom: 0;
+}
+.wb-score-row {
+  --score-line: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 0 0 11px;
+  font-size: 15px;
+}
+.wb-score-row + .wb-score-row {
+  margin-top: 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--md-outline-variant);
+}
+.wb-score-row p {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.wb-score-row .wb-score-options {
+  margin: 0;
+  justify-self: end;
+  width: auto;
+}
+.wb-score-row .wb-score-options {
+  text-align: right;
+}
+.wb-score-row > strong {
+  line-height: var(--score-line);
+}
+.wb-score-row .wb-number-score {
+  display: block;
+  box-sizing: border-box;
+  width: calc(3ch + 34px);
+  min-width: 0;
+  height: var(--score-line);
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #f1f3f6;
+  appearance: auto;
+  font-size: 14px;
+  line-height: normal;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.wb-score-row .wb-number-score::-webkit-inner-spin-button {
+  opacity: 1;
+  margin: 0;
+}
+.wb-score-row .wb-number-score:hover {
+  border-color: var(--md-outline-variant);
+}
+.wb-score-row .wb-number-score:focus {
+  outline: none;
+  border-color: var(--md-primary);
+  box-shadow: inset 0 0 0 1px var(--md-primary);
+}
+.wb-score-row .wb-number-score[aria-invalid='true']:focus {
+  box-shadow: inset 0 0 0 1px var(--md-error);
+}
+.wb-score-row .wb-number-score[aria-invalid='true'] {
+  border-color: var(--md-error);
+}
+.wb-score-row .wb-number-error {
+  font-size: 12px;
+}
+@media (max-width: 1050px), (max-height: 680px) {
+  .wb-expert-rail {
+    padding-block: 11px;
+  }
+  .wb-expert-rail > .wb-question-info {
+    --submit-pad: 11px;
+  }
+  .wb-review-reader {
+    --reader-bar: 56px;
+  }
+}
+@container (max-width:315px) {
+  .wb-expert-heading {
+    gap: 5px;
+  }
+  .wb-expert-heading h2 {
+    font-size: 15px;
+  }
+  .wb-review-footer {
+    padding-inline: 10px;
+  }
+  .wb-review-ready {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .wb-expert-heading #wbSubmitReviews {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+/* Below 880px, stack the panes to keep the reading column usable. */
+@media (width < 880px) {
+  .wb-expert-work {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.25fr);
+    --panel-pad: 14px;
+  }
+  .wb-review-reader {
+    --reader-bar: 50px;
+  }
+  .wb-review-reader > .wb-business-materials {
+    font-size: 15px;
+  }
+  .wb-review-reader .wb-chat-question {
+    max-width: 94%;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+  }
+  .wb-expert-rail {
+    padding-block: 6px 12px;
+  }
+  .wb-expert-rail > .wb-question-info {
+    --submit-pad: 9px;
+  }
+  .wb-review-footer {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 740px) {
+  .wb-expert.wb-review-active:has(.wb-review-path) .m3-breadcrumb {
+    gap: 10px;
+  }
+  .wb-review-active:has(.wb-review-path) .wb-login-brand {
+    flex: none;
+    width: 30px;
+    gap: 0;
+    font-size: 0;
+  }
+  .wb-review-active:has(.wb-review-path) .m3-logo,
+  .wb-review-active:has(.wb-review-path) .acct-avatar {
+    flex: none;
+  }
+  .wb-review-path {
+    gap: 8px;
+  }
+  .wb-review-path::before {
+    margin-right: 2px;
+  }
+  .wb-review-active #wbSubmitReviews {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 510px) {
+  .wb-review-active:has(.wb-review-path) .acct-btn .acct-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .wb-expert.wb-review-active:has(.wb-review-path) .m3-breadcrumb {
+    gap: 5px;
+  }
+  .wb-expert.wb-review-active:has(.wb-review-path) .m3-topbar {
+    gap: 6px;
+  }
+}
+@media (max-height: 510px) {
+  .wb-expert-rail {
+    padding-block: 4px 10px;
+  }
+  .wb-expert-rail > .wb-question-info {
+    --submit-pad: 7px;
+  }
+}
+.wb-expert-work .wb-rating-field p {
+  color: var(--md-on-surface-variant);
+}
+.wb-expert-work .wb-rating-field legend,
+.wb-expert-work .m3-label {
+  font-size: 15px;
+  color: var(--md-on-surface);
+}

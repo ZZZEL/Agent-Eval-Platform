@@ -1,0 +1,148 @@
+/* Shared sign-in and expert workspace. */
+.wb-expert .m3-drawer,
+.wb-login :is(.m3-drawer, .m3-topbar, .m3-page-header) {
+  display: none !important;
+}
+.wb-expert .m3-app {
+  height: 100dvh;
+}
+.wb-expert .m3-main {
+  border: 0;
+}
+.wb-login .m3-canvas {
+  display: block;
+  padding: 0;
+  background: var(--md-surface);
+}
+.wb-login #pageBody {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  padding: 0;
+}
+.wb-restoring {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--md-muted);
+}
+.wb-login-page {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 48% 80% at 15% 60%, var(--md-primary-container), transparent 90%),
+    linear-gradient(110deg, var(--md-primary-tonal) 6%, var(--md-surface) 64%);
+}
+.wb-login-art {
+  display: block;
+  width: 100%;
+  max-height: 90vh;
+  color: var(--md-primary);
+}
+.wb-login-form {
+  width: min(72%, 420px);
+  justify-self: center;
+  min-height: 400px;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+}
+.wb-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wb-login-brand {
+  gap: 10px;
+}
+.wb-login-form h1 {
+  margin: 0 0 28px;
+}
+.wb-login-form .wb-login-brand {
+  font-size: 26px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+.wb-login-form .m3-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.wb-login-form .wb-access {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+.wb-login-form .wb-access button {
+  background: none;
+  border: 0;
+  padding: 8px 0 12px;
+  color: var(--md-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+.wb-login-form .wb-access button[aria-pressed='true'] {
+  color: var(--md-on-surface);
+  font-weight: 600;
+  box-shadow: 0 2px var(--md-primary);
+}
+.wb-login-form form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 28px 44px 44px 44px minmax(32px, auto) 44px;
+}
+.wb-login-form .m3-label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.wb-login-form #wbLoginMessage {
+  grid-row: 5;
+}
+.wb-login-form .m3-btn {
+  grid-row: 6;
+}
+.wb-login-form .m3-input {
+  height: 44px;
+  padding-inline: 14px;
+  font-size: 15px;
+}
+.wb-login-form .m3-input + .m3-label {
+  margin-top: 16px;
+}
+.wb-login-form #expertCode {
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.wb-login-form .m3-input::placeholder {
+  font-size: 14px;
+  letter-spacing: normal;
+  color: var(--md-muted);
+}
+.wb-login-form .m3-input:focus {
+  outline: none;
+  border-color: var(--md-primary);
+  box-shadow: inset 0 0 0 1px var(--md-primary);
+}
+.wb-login-form .m3-btn {
+  width: 100%;
+  height: 44px;
+  font-size: 15px;
+}
+#wbLoginMessage {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#wbLoginMessage {
+  color: var(--md-error);
+  min-height: 32px;
+  padding: 6px 0;
+}

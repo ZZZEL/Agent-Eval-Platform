@@ -1,0 +1,353 @@
+/* Expert inbox and review workspace share the login brand and platform controls. */
+.wb-expert:not(.wb-login) #pageBody {
+  max-width: var(--content-width);
+}
+.wb-expert .m3-topbar {
+  gap: 12px;
+}
+.wb-expert .m3-breadcrumb {
+  flex: none;
+  color: var(--md-on-surface);
+}
+.wb-expert-section {
+  border-left: 1px solid var(--md-outline-variant);
+  padding-left: 18px;
+  margin-left: 10px;
+  font-size: 14px;
+  color: var(--md-muted);
+}
+.wb-expert-refresh {
+  width: 40px;
+  height: 40px;
+}
+.wb-expert-refresh:hover {
+  color: var(--md-primary);
+}
+.wb-expert:is(.wb-login, .wb-review-active) :is(.m3-canvas, .m3-page-header) {
+  background: var(--md-surface-bg);
+}
+/* Both cards use the full inbox, independently of list filters. */
+body.wb-expert:has(.wb-inbox-cards) {
+  min-width: 0;
+}
+.wb-expert .m3-main:has(.wb-inbox-cards, .wb-expert-work) {
+  --content-width: 1440px;
+}
+.wb-inbox-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--section-gap);
+  max-width: var(--content-width);
+  margin: auto;
+  font-variant-numeric: tabular-nums;
+  color: #122b50;
+}
+.wb-inbox-cards section {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  gap: 18px 16px;
+  padding: clamp(22px, 3vh, 30px) clamp(24px, 2.65vw, 40px);
+  border-radius: var(--md-radius-lg);
+}
+.wb-inbox-start h1 {
+  grid-column: 1/-1;
+}
+.wb-inbox-cards :is(h1, h2) {
+  margin: 0;
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-inbox-cards p {
+  margin: 0;
+}
+.wb-inbox-start,
+.wb-question-info {
+  background: linear-gradient(106deg, #eef5ff, #deebff);
+  box-shadow: inset 0 0 0 1px #d6e5f9;
+}
+.wb-inbox-start p {
+  align-self: center;
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #385579;
+}
+.wb-inbox-cards b {
+  color: var(--md-primary);
+  font-size: clamp(32px, 2.6vw, 40px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.wb-inbox-start b {
+  margin-inline: 0.14em;
+}
+.wb-inbox-history {
+  position: relative;
+}
+.wb-inbox-history,
+.wb-expert-rail > .wb-business-form {
+  background: var(--md-surface);
+  box-shadow: inset 0 0 0 1px var(--md-outline-variant);
+}
+.wb-inbox-stats {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wb-inbox-total {
+  font-size: 15px;
+  color: #506578;
+  white-space: nowrap;
+}
+.wb-inbox-recent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 6px;
+  padding-bottom: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--md-muted);
+  text-align: right;
+}
+.wb-inbox-total b {
+  margin-right: 6px;
+}
+.wb-inbox-cards .m3-btn {
+  height: 44px;
+  font-size: 15px;
+  font-weight: 550;
+  gap: 12px;
+}
+.wb-inbox-cards .m3-btn svg {
+  order: 1;
+  transition: transform 0.2s ease-out;
+}
+.wb-inbox-start .m3-btn:enabled:hover svg {
+  transform: translateX(3px);
+}
+.wb-inbox-history .m3-btn {
+  align-self: center;
+  height: 36px;
+  padding: 0;
+  margin-block: -6px;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.wb-inbox-history .m3-btn:enabled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--md-radius-lg);
+}
+.wb-inbox-history .m3-btn span {
+  opacity: 0;
+  transform: translateX(5px);
+  transition:
+    opacity 0.16s ease-out,
+    transform 0.2s ease-out;
+}
+.wb-inbox-history .m3-btn svg {
+  transform: rotate(-45deg);
+}
+.wb-inbox-history:is(:hover, :focus-within) .m3-btn:enabled span {
+  opacity: 1;
+  transform: translateX(0);
+}
+.wb-inbox-history:is(:hover, :focus-within) .m3-btn:enabled svg {
+  transform: rotate(0deg);
+}
+#wbStartReviews {
+  padding-inline: 24px;
+}
+#wbStartReviews:enabled {
+  box-shadow: 0 4px 10px #164ea022;
+}
+#wbStartReviews:enabled:hover {
+  box-shadow: 0 5px 14px #164ea036;
+}
+#wbStartReviews:disabled {
+  background: #dce7f7;
+  color: #586b85;
+}
+.wb-inbox-tools {
+  max-width: var(--content-width);
+  margin: var(--section-gap) auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+#wbInboxTabs {
+  align-self: end;
+  max-width: 100%;
+}
+.wb-inbox-tools .m3-tabs {
+  border: 0;
+}
+.wb-inbox-tools .m3-tab {
+  font-size: 15px;
+  min-height: 48px;
+  font-variant-numeric: tabular-nums;
+}
+#wbInboxTable .m3-table-wrap {
+  border-color: #dfe6f1;
+  background: var(--md-surface);
+}
+#wbInboxTable .m3-table th {
+  background: #f0f4fa;
+  color: #4b5d76;
+}
+#wbInboxTable .m3-table td {
+  border-color: #e9edf4;
+}
+#wbInboxTable .m3-table td:nth-child(3) {
+  color: var(--md-on-surface);
+}
+#wbInboxTable .m3-table tr:hover {
+  --row-bg: #f6f9ff;
+}
+@media (min-width: 1080px) {
+  #wbInboxTable .m3-table-wrap {
+    overflow: visible;
+  }
+  #wbInboxTable .m3-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  #wbInboxTable .m3-table th:first-child {
+    border-radius: 15px 0 0;
+  }
+  #wbInboxTable .m3-table th:last-child {
+    border-radius: 0 15px 0 0;
+  }
+  #wbInboxTable .m3-table tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+  }
+  #wbInboxTable .m3-table tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+  }
+}
+@media (max-height: 680px) {
+  .wb-inbox-cards section {
+    padding-block: 16px;
+  }
+  .wb-inbox-cards section {
+    row-gap: 12px;
+  }
+  .wb-inbox-tools {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 880px) {
+  .wb-inbox-cards {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .wb-inbox-cards section {
+    padding: 18px;
+  }
+  #wbStartReviews {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .wb-inbox-cards :is(h1, h2) {
+    font-size: 16px;
+  }
+  .wb-inbox-cards section {
+    gap: 12px 8px;
+  }
+  .wb-inbox-start p,
+  .wb-inbox-total {
+    font-size: 14px;
+  }
+  .wb-inbox-cards b {
+    font-size: 24px;
+  }
+  .wb-inbox-cards .m3-btn {
+    gap: 6px;
+    font-size: 14px;
+  }
+  #wbStartReviews {
+    padding-inline: 12px;
+  }
+  .wb-inbox-tools .m3-list-toolbar {
+    order: -1;
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .wb-expert .wb-expert-section {
+    display: none;
+  }
+  .wb-inbox-tools {
+    --toolbar-search: 140px;
+    --toolbar-filter-long: 120px;
+    --toolbar-gap: 6px;
+  }
+  .wb-inbox-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .wb-inbox-cards section {
+    padding: 14px 18px;
+    gap: 10px;
+  }
+  .wb-inbox-tools .m3-tabs {
+    gap: 8px;
+  }
+  .wb-inbox-tools .m3-tab {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .wb-inbox-cards section {
+    padding-inline: 14px;
+    column-gap: 6px;
+  }
+  #wbStartReviews {
+    padding-inline: 10px;
+  }
+  #wbStartReviews svg {
+    display: none;
+  }
+}
+.wb-inbox-tools .m3-list-toolbar {
+  margin-bottom: 8px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.wb-inbox-tools .m3-search {
+  flex: 1 1 var(--toolbar-search);
+  min-width: 140px;
+}
+.wb-inbox-tools .m3-select {
+  width: var(--toolbar-filter-long);
+}
+.wb-submit-message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.wb-submitted-detail .wb-grade-matrix th:first-child {
+  width: 62%;
+}
+.wb-submitted-detail .wb-business-reference {
+  margin: 0;
+}

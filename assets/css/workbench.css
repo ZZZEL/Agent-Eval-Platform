@@ -1,0 +1,231 @@
+html {
+  overflow-x: auto;
+}
+body {
+  min-width: 1024px;
+}
+.m3-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.m3-nav-section {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+.m3-nav-section:not(:first-child) {
+  margin-top: 16px;
+}
+.m3-sheet-hd {
+  padding: 20px 24px;
+  flex: none;
+}
+.m3-sheet-title {
+  font-size: 19px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.m3-sheet-bd {
+  padding: 24px;
+  min-height: 0;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.m3-sheet-ft {
+  padding: 16px 24px;
+  flex: none;
+  flex-wrap: wrap;
+}
+.m3-sheet-hd > .m3-btn,
+.m3-sheet-ft > .m3-btn {
+  flex: none;
+}
+.m3-sheet-sub {
+  overflow-wrap: anywhere;
+}
+#sheetBack:empty,
+#sheetSub:empty,
+#sheetClose[hidden] {
+  display: none;
+}
+.m3-sheet-hd:has(#sheetBack:not(:empty)) {
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: 14px;
+  gap: 8px;
+}
+#sheetBack .m3-btn {
+  height: 36px;
+  width: 36px;
+  padding: 0;
+  margin-left: -8px;
+  color: var(--md-on-surface-variant);
+}
+#sheetBack svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+.m3-scrim {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.m3-scrim .m3-sheet {
+  height: auto;
+  max-height: 85dvh;
+  border-radius: var(--md-radius-lg);
+  max-width: 560px;
+}
+.m3-scrim .m3-sheet-bd {
+  flex: 1;
+}
+
+.m3-input,
+.m3-select {
+  height: var(--ui-control);
+  font-size: 14px;
+}
+.m3-input:hover,
+.m3-select:hover,
+.m3-textarea:hover {
+  border-color: var(--md-outline);
+}
+.m3-textarea {
+  font-size: 14px;
+  min-height: 88px;
+  resize: vertical;
+}
+.m3-field {
+  min-width: 0;
+}
+.m3-field:last-child,
+.stack > .m3-field {
+  margin-bottom: 0;
+}
+.m3-stat {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.m3-sheet-bd > label {
+  display: block;
+  font-weight: 550;
+  margin-bottom: 6px;
+}
+.m3-sheet-bd .stack-sm label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  min-width: max-content;
+}
+.m3-sheet-bd .stack-sm:has(input[type='checkbox']) {
+  overflow: auto;
+  padding: 4px;
+}
+.m3-stat-sub,
+.muted,
+.m3-label,
+.wb-small {
+  font-size: 13px;
+}
+.m3-card p:first-child {
+  margin-top: 0;
+}
+.m3-card p:last-child {
+  margin-bottom: 0;
+}
+.m3-card code {
+  overflow-wrap: anywhere;
+}
+.m3-code {
+  line-height: 1.65;
+  max-width: 100%;
+  overflow: auto;
+}
+.stack,
+.stack-sm,
+[role='tabpanel'] {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--section-gap);
+}
+.stack-sm {
+  gap: 12px;
+}
+.stack > p,
+.stack-sm > p {
+  margin: 0;
+}
+.m3-empty {
+  padding-block: 56px;
+}
+.m3-empty:only-child:not(.m3-card *) {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-radius-lg);
+  max-width: none;
+}
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+.m3-tab:focus-visible,
+.m3-nav-item:focus-visible {
+  outline-offset: -3px;
+}
+/* Desktop density changes once. Individual panels adapt to their own available width. */
+@media (width < 1440px) {
+  :root {
+    --gutter: clamp(16px, 4vw - 25px, 24px);
+    --ui-title: 24px;
+    --ui-control: 36px;
+    --form-width: 880px;
+    --panel-pad: 16px;
+    --section-gap: 16px;
+    --header-space: 18px;
+    --bar-height: 54px;
+    --row-height: 48px;
+    --cell-pad: clamp(6px, 1vw - 4px, 10px);
+    --action-gap: clamp(10px, 1vw, 14px);
+    --toolbar-search: 248px;
+    --toolbar-filter-long: 144px;
+  }
+  .m3-drawer {
+    width: clamp(192px, 15vw, 208px);
+    padding-inline: 8px;
+  }
+  .m3-brand {
+    padding: 8px 6px 20px;
+    gap: 8px;
+  }
+  .m3-brand-title {
+    font-size: 15px;
+  }
+  .m3-ph-top {
+    gap: 12px;
+  }
+  .m3-ph-top:has(> .m3-list-toolbar) .wb-header-title {
+    flex-basis: 108px;
+  }
+  .wb-header-actions .m3-btn-text {
+    padding-inline: 8px;
+  }
+  .m3-stat {
+    padding: 14px;
+  }
+  .m3-table th {
+    height: 40px;
+  }
+  .wb-run-progress {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

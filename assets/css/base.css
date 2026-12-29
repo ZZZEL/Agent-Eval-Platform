@@ -1,0 +1,96 @@
+/* Material Design 3 (M3 Enterprise) Global Design Tokens */
+:root {
+  --ui-space: 8px;
+  --ui-control: 40px;
+  --toolbar-gap: 8px;
+  --toolbar-search: clamp(252px, 17vw, 280px);
+  --toolbar-search-short: 184px;
+  --toolbar-filter: 132px;
+  --toolbar-filter-short: 108px;
+  --toolbar-filter-long: 188px;
+  --toolbar-action-min: 76px;
+  --ui-title: 26px;
+  --gutter: clamp(28px, 2vw, 40px);
+  --content-width: 1760px;
+  --form-width: 960px;
+  --panel-pad: 20px;
+  --section-gap: 20px;
+  --header-space: 24px;
+  --bar-height: 60px;
+  --action-gap: 16px;
+  --row-height: 52px;
+  --cell-pad: 12px;
+  --md-secondary-container: var(--md-primary-container);
+  --md-on-secondary-container: var(--md-on-primary-container);
+  --md-primary: #0b57d0;
+  --md-primary-hover: #0842a0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e3fd;
+  --md-primary-tonal: #edf3fe;
+  --md-on-primary-container: #041e49;
+
+  --md-surface: #ffffff;
+  --md-surface-bg: #f3f6fc;
+  --md-surface-low: #f8fafd;
+  --md-surface-container: #eef2f9;
+  --md-surface-high: #e4e9f2;
+
+  --md-on-surface: #1f1f1f;
+  --md-on-surface-variant: #444746;
+  --md-muted: #5f6368;
+  --md-outline: #747775;
+  --md-outline-variant: #dde3ea;
+
+  --md-success: #146c2e;
+  --md-success-container: #e6f4ea;
+  --md-warning: #b06000;
+  --md-warning-container: #fef7e0;
+  --md-error: #b3261e;
+  --md-error-container: #fce8e6;
+  --md-purple: #6b21a8;
+  --md-purple-container: #f3e8ff;
+
+  --md-inverse-surface: #303030;
+  --md-inverse-on-surface: #f2f2f2;
+
+  --md-radius-xs: 6px;
+  --md-radius-sm: 8px;
+  --md-radius-md: 12px;
+  --md-radius-lg: 16px;
+  --md-radius-full: 9999px;
+
+  --md-elev-2: 0 4px 14px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --md-elev-3: -8px 0 28px rgba(15, 23, 42, 0.14), -1px 0 4px rgba(15, 23, 42, 0.06);
+
+  --md-font-sans:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI',
+    Roboto, sans-serif;
+  --md-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--md-surface-bg);
+  color: var(--md-on-surface);
+  font-family: var(--md-font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.mono {
+  font-family: var(--md-font-mono);
+  font-variant-numeric: tabular-nums;
+}
