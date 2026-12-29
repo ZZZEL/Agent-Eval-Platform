@@ -49,10 +49,14 @@ function wbDispatchRun(run, keys) {
 function wbLocalDispatch(action, data) {
   if (action === 'roster') return wbLocalRoster();
   if (action === 'profile') return wbLocalProfile(data.profile, data.reset);
-  const list = JSON.parse(localStorage.getItem(WB_DISPATCH_STORE) || '[]');
+  // Preserve retired assignments and submitted scores when updating active jobs.
+  const stored = JSON.parse(localStorage.getItem(WB_DISPATCH_STORE) || '[]');
+  const retired = stored.filter((job) => WB_RETIRED_PRESETS.has(job.runId));
+  const list = stored.filter((job) => !WB_RETIRED_PRESETS.has(job.runId));
+  const persist = (jobs) => localStorage.setItem(WB_DISPATCH_STORE, JSON.stringify([...jobs, ...retired]));
   let upgraded = false;
   for (const job of list) if (wbUpgradeReviewRecords(job.reviews)) upgraded = true;
-  if (upgraded) localStorage.setItem(WB_DISPATCH_STORE, JSON.stringify(list));
+  if (upgraded) persist(list);
   if (action === 'list') return list;
   const d = list.find((x) => x.id === data.id);
   if (action === 'removeRun') {
@@ -61,9 +65,9 @@ function wbLocalDispatch(action, data) {
     if (JSON.stringify(versions) !== JSON.stringify(wbAssignmentVersions(list, runId)))
       throw Error('分发或评分已更新，请重新确认删除');
     const remaining = list.filter((d) => d.runId !== runId);
-    if (versions.length) localStorage.setItem(WB_DISPATCH_STORE, JSON.stringify(remaining));
+    if (versions.length) persist(remaining);
     if (!wbSaveRunRemoval(runId)) {
-      if (versions.length) localStorage.setItem(WB_DISPATCH_STORE, JSON.stringify(list));
+      if (versions.length) persist(list);
       throw Error('未能保存删除操作，请检查本地存储后重试');
     }
     return remaining;
@@ -72,7 +76,7 @@ function wbLocalDispatch(action, data) {
     const roster = wbLocalRoster(),
       person = roster.find((p) => p.id === data.id);
     if (!person || person.version !== data.version) throw Error('账号已变更，请刷新后重试');
-    const original = JSON.stringify(list);
+    const original = JSON.stringify(stored);
     for (const job of list)
       if (job.profileId === person.id) {
         job.removed = true;
@@ -80,7 +84,7 @@ function wbLocalDispatch(action, data) {
         job.version++;
       }
     const next = roster.filter((p) => p !== person);
-    localStorage.setItem(WB_DISPATCH_STORE, JSON.stringify(list));
+    persist(list);
     try {
       localStorage.setItem(WB_ROSTER_KEY, JSON.stringify(next));
     } catch (e) {
@@ -93,7 +97,8 @@ function wbLocalDispatch(action, data) {
     const roster = wbLocalRoster(),
       removed = load()?.removedRunIds;
     for (const item of [...data.items].reverse()) {
-      if (removed?.includes(item.runId)) throw Error('来源任务已删除，请刷新页面');
+      if (WB_RETIRED_PRESETS.has(item.runId) || removed?.includes(item.runId))
+        throw Error('来源任务已删除，请刷新页面');
       const person = roster.find((p) => p.id === item.profileId);
       if (!wbCanAssign(person)) throw Error('专家不可分发，请重新选择');
       if (!item.keys.length || list.some((x) => x.id === item.id || wbOverlaps(item, x)))
@@ -174,7 +179,7 @@ function wbLocalDispatch(action, data) {
         wbRecordSubmission(job, runs.get(job.runId), entry);
       }
       const jobs = Array.from(changed, summary);
-      localStorage.setItem(WB_DISPATCH_STORE, JSON.stringify(list));
+      persist(list);
       return jobs;
     }
     if (!allowed.includes(d)) throw Error('此任务已停用或不在你的评审范围内');
@@ -187,7 +192,7 @@ function wbLocalDispatch(action, data) {
     if (d.version !== data.version) throw Error('评审记录已变更，请重新登录后再提交');
     wbRecordSubmission(d, runs.get(d.runId), data);
   }
-  localStorage.setItem(WB_DISPATCH_STORE, JSON.stringify(list));
+  persist(list);
   return action === 'submit' ? d : list;
 }
 function wbRecordSubmission(d, run, data) {

@@ -79,7 +79,7 @@ function wbDemoRubric(bench, dimensions) {
     dimensions: wbReviewDimensions(bench, dimensions),
   };
 }
-// Shared by the bundled examples and new runs using the same local questions.
+// Dimension scores for user-created simulated runs.
 function wbDemoDimensionScores(t, i) {
   if (t.machineMetrics) return;
   const { id, dimensions: dims } = t.humanRubric;
@@ -110,112 +110,4 @@ function wbDemoDimensionScores(t, i) {
     t.machineMetrics = { score: n.earned / n.max };
   }
   if (t.machineMetrics) t.correct = null;
-}
-function wbSeedReviewTour(data) {
-  const id = 'SIM-THREE-BENCH-24';
-  if (data.removedRunIds?.includes(id) || data.runs.some((r) => r.id === id)) return;
-  const model = 'Sage-A1.5',
-    created = '2026-12-14T09:00:00+08:00',
-    completedAt = '2026-12-14T09:12:00+08:00';
-  const tasks = [],
-    benchmarks = [];
-  for (const bench of Object.keys(WB_TOUR_CASES)) {
-    const config = benchById(bench),
-      harness = PLATFORM_HARNESSES[0][0],
-      sampleIds = wbScopeIds(bench);
-    const samples = sampleIds.map((taskId, i) => {
-      const { prompt, finalAnswer, groundTruth, dimensions, correct } = wbTourMaterial(bench, i);
-      const humanRubric = wbDemoRubric(bench, dimensions);
-      return {
-        benchmarkId: bench,
-        taskKey: bench + '/' + taskId,
-        taskId,
-        prompt,
-        finalAnswer,
-        groundTruth,
-        humanRubric,
-        correct,
-        state: 'normal',
-        status: 'completed',
-        steps: [
-          { id: 1, assistant: '读取问题', obs: prompt },
-          { id: 2, assistant: '生成回答', obs: finalAnswer },
-          { id: 3, assistant: '评分完成', obs: '已记录裁判评分' },
-        ],
-        stepsCount: 3,
-        issues: [],
-        badcaseFlags: correct ? [] : ['评分失败'],
-      };
-    });
-    tasks.push(...samples);
-    benchmarks.push({
-      id: bench,
-      benchmark: bench,
-      benchmarkConfig: wbCloneData(config),
-      benchmarkVersion: WB_DEMO_VERSION,
-      model,
-      harness,
-      ...wbEnvironment(),
-      scopeMode: 'all',
-      scopeUniverse: 'demo',
-      sampleIds,
-      execution: wbExecutionDefaults(bench, harness),
-      score: samples.filter((t) => t.correct).length / samples.length,
-    });
-  }
-  const sampleIds = tasks.map((t) => t.taskId);
-  const run = {
-    id,
-    name: WB_TOUR_NAME,
-    description: WB_TOUR_DESCRIPTION,
-    source: 'demo',
-    bench: benchmarks[0].id,
-    model,
-    env: WB_ENVIRONMENT,
-    created,
-    completedAt,
-    status: '已完成',
-    score: null,
-    tasks,
-    sampleIds,
-    snapshot: {
-      model,
-      modelConfig: { name: model },
-      ...wbEnvironment(),
-      scopeMode: 'all',
-      scopeUniverse: 'demo',
-      benchmarks,
-      sampleIds,
-    },
-    progress: { total: tasks.length, done: tasks.length, failed: 0 },
-    events: [
-      { at: created, text: '加载三个评测集' },
-      { at: completedAt, text: '全部题目已完成评分' },
-    ],
-  };
-  data.runs.push(run);
-  wbEnsureLedger(data, run);
-}
-
-function wbCompleteTour(run) {
-  if (run.name === WB_TOUR_NAME + '（模拟）') run.name = WB_TOUR_NAME;
-  if (!run.description || run.description === '三个评测集各 8 道题，题目、回答与裁判结果均为模拟数据。')
-    run.description = WB_TOUR_DESCRIPTION;
-  run.run_id ||= 'RUN-20261214-090000';
-  for (const e of run.events || [])
-    if (e.text === '全部题目已执行并完成模拟评分') e.text = '全部题目已完成评分';
-  for (const config of run.snapshot.benchmarks) config.judgeModel ||= 'GPT-5.5';
-  const start = Date.parse(run.created),
-    slot = (Date.parse(run.completedAt) - start) / run.tasks.length;
-  run.tasks.forEach((t, i) => {
-    const at = (f) => new Date(start + (i + f) * slot).toISOString();
-    const bounds = [0, 0.1, 0.82, 1];
-    for (const [j, step] of (t.steps || []).entries()) {
-      if (j === 2) Object.assign(step, { assistant: '评分完成', obs: '已记录裁判评分' });
-      if (j >= 3 || !Number.isFinite(slot)) continue;
-      step.stageLabel = step.assistant;
-      step.started_at ||= at(bounds[j]);
-      step.finished_at ||= at(bounds[j + 1]);
-    }
-  });
 }

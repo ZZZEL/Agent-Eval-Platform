@@ -1,6 +1,4 @@
-// A separate synthetic run uses the same complete eight-sample scope as the demo wizard.
-const WB_TOUR_NAME = '跨评测集综合评测';
-const WB_TOUR_DESCRIPTION = '评估事实检索、研究分析和方案规划能力，每个评测集包含 8 道题。';
+// Question templates used only when creating a new simulated task.
 const WB_TOUR_CASES = (() => {
   const lookups = [
     ['长江与汉江交汇的城市，也因三镇而闻名。它是哪座城市？', '武汉', '武汉'],

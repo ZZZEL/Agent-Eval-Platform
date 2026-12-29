@@ -1,37 +1,39 @@
+// Earlier versions stored these two presets in the browser. Keep their history
+// outside the active queue, without touching user-created runs of the same benchmarks.
+const WB_RETIRED_PRESETS = new Set(['REAL-browsecomp-20261211_150428', 'SIM-THREE-BENCH-24']);
+
+function wbRetireOldPresets(data) {
+  for (const [collection, key] of [
+    ['runs', 'id'],
+    ['humanBatches', 'runId'],
+  ]) {
+    const retired = data[collection].filter((item) => WB_RETIRED_PRESETS.has(item[key]));
+    if (!retired.length) continue;
+    data.retiredPresets ??= {};
+    data.retiredPresets[collection] = retired;
+    data[collection] = data[collection].filter((item) => !WB_RETIRED_PRESETS.has(item[key]));
+  }
+}
+
 function wbAlignScores(data, run) {
-  const batch = wbEnsureLedger(data, run),
-    demo = run.id === 'SIM-THREE-BENCH-24';
-  // Only the bundled tour receives synthetic scores. Never replace imported metrics.
-  if (demo)
-    for (const entry of run.snapshot.benchmarks) {
-      const tasks = run.tasks.filter((t) => t.benchmarkId === entry.id);
-      tasks.forEach((t, i) => {
-        t.badcaseFlags = t.badcaseFlags.filter((x) => x !== '评分失败');
-        wbDemoDimensionScores(t, i);
-      });
-      if (tasks.length && tasks.every((t) => t.machineMetrics))
-        entry.score = tasks.reduce((a, t) => a + t.machineMetrics.score, 0) / tasks.length;
-    }
+  const batch = wbEnsureLedger(data, run);
   for (const t of run.tasks) {
     const schema = t.humanRubric,
       key = t.taskKey;
-    if (!['deepresearch_bench', 'sim-deepresearch_bench', 'sim-researchrubrics'].includes(schema?.id))
-      continue;
-    const bench = schema.id.replace(/^sim-/, '');
+    if (schema?.id !== 'deepresearch_bench') continue;
     const dimensions = wbReviewDimensions(
-      bench,
+      schema.id,
       schema.dimensions.filter((d) => !d.overall),
     );
-    if (schema.id === 'deepresearch_bench')
-      dimensions.unshift({
-        id: 'overall_score',
-        label: '总分',
-        type: 'number',
-        min: 0,
-        max: 100,
-        overall: true,
-        criterion: '按整体表现独立评分，与裁判总分使用相同的百分制。',
-      });
+    dimensions.unshift({
+      id: 'overall_score',
+      label: '总分',
+      type: 'number',
+      min: 0,
+      max: 100,
+      overall: true,
+      criterion: '按整体表现独立评分，与裁判总分使用相同的百分制。',
+    });
     t.humanRubric = { ...schema, dimensions };
     const old = batch.rubrics?.[key],
       review = batch.reviews[key];
@@ -149,28 +151,18 @@ function wbImportReal(data) {
     }
     data.modelExamplesAdded = true;
   }
-  wbUpgradeResources(data);
   data.humanBatches ||= [];
+  wbRetireOldPresets(data);
+  wbUpgradeResources(data);
   for (const record of REAL_IMPORT_RUNS) {
     if (data.removedRunIds?.includes(record.id)) continue;
     const i = data.runs.findIndex((r) => r.id === record.id);
     const run = { ...record, name: data.runs[i]?.name || record.name };
     if (i < 0) data.runs.push(run);
     else data.runs[i] = run;
-    wbEnsureLedger(data, run);
+    wbAlignScores(data, run);
   }
-  wbSeedReviewTour(data);
   for (const run of data.runs) {
-    if (run.id === 'SIM-THREE-BENCH-24') {
-      wbCompleteTour(run);
-      run.env = WB_ENVIRONMENT;
-      Object.assign(run.snapshot, wbEnvironment());
-      for (const b of run.snapshot.benchmarks) {
-        Object.assign(b, wbEnvironment(), { harness: PLATFORM_HARNESSES[0][0] });
-        if (b.benchmarkConfig?.length === 7) b.benchmarkConfig.pop();
-      }
-    }
-    if (run.source === 'real' || run.id === 'SIM-THREE-BENCH-24') wbAlignScores(data, run);
     if (run.source === 'demo')
       for (const task of run.tasks) {
         if (!task.simulatedReason) continue;
