@@ -1,5 +1,8 @@
 /* Demo Data Store (localStorage persistence, resettable) */
-const STORE_KEY = 'agenteval_ac_four_v1';
+// Keep the standalone Agent demo isolated from older local builds and from the
+// full platform. A new namespace lets the public demo restore its bundled
+// examples instead of inheriting a previously emptied browser state.
+const STORE_KEY = 'agenteval_agent_demo_v1';
 
 function hash32(str) {
   let h = 2166136261;
